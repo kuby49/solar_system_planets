@@ -14,6 +14,7 @@ const expected = [
   ['saturn', 'Saturn', 'Gas giant'],
   ['uranus', 'Uranus', 'Ice giant'],
   ['neptune', 'Neptune', 'Ice giant'],
+  ['pluto', 'Pluto', 'Dwarf planet'],
 ];
 
 let server;
@@ -56,7 +57,7 @@ function json(response, status) {
   return JSON.parse(response.body);
 }
 
-test('planet list contains eight ordered, complete planet records', async () => {
+test('planet list contains eight planets followed by a complete Pluto record', async () => {
   const { planets } = json(await get('/api/planets'), 200);
   assert.ok(Array.isArray(planets));
   assert.equal(planets.length, expected.length);
@@ -84,6 +85,17 @@ test('planet list contains eight ordered, complete planet records', async () => 
   }
 });
 
+test('Pluto detail matches its list record and explains its classification', async () => {
+  const { planets } = json(await get('/api/planets'), 200);
+  const { planet } = json(await get('/api/planets/pluto'), 200);
+  assert.deepEqual(planet, planets.find(item => item.id === 'pluto'));
+  assert.equal(planet.name, 'Pluto');
+  assert.equal(planet.type, 'Dwarf planet');
+  assert.equal(planet.order, 9);
+  assert.match(planet.description, /\bdwarf planet\b/i);
+  assert.match(planet.description, /(?:\b(?:once|formerly|previously|used to|was|considered|classified|regarded|from)\b[^.]*?\b(?<!dwarf )planet\b|\bplanet\b[^.]*?\buntil\b)/i);
+});
+
 test('every detail endpoint matches its list record', async () => {
   const { planets } = json(await get('/api/planets'), 200);
   assert.equal(planets.length, expected.length);
@@ -94,7 +106,7 @@ test('every detail endpoint matches its list record', async () => {
 });
 
 test('unknown planet returns a JSON 404', async () => {
-  assert.deepEqual(json(await get('/api/planets/pluto'), 404), { error: 'Planet not found' });
+  assert.deepEqual(json(await get('/api/planets/not-a-planet'), 404), { error: 'Planet not found' });
 });
 
 test('root serves HTML and any linked local application asset is accessible', async t => {
