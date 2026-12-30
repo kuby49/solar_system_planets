@@ -66,6 +66,14 @@ module.exports = [
     fact: 'Neptune was predicted mathematically before it was observed.',
     accent: '#547edf', diameterKm: 49244, distanceMillionKm: 4495.1,
     yearEarthDays: 60190, dayEarthHours: 16.11, moons: 16
+  },
+  {
+    id: 'pluto', name: 'Pluto', type: 'Dwarf planet', order: 9,
+    tagline: 'An icy dwarf planet in the Kuiper Belt.',
+    description: 'Pluto was considered the ninth planet until 2006. It is now classified as a dwarf planet because it has not cleared its orbital neighborhood.',
+    fact: 'Pluto has a heart-shaped region of ice on its surface.',
+    accent: '#c6aa91', diameterKm: 2377, distanceMillionKm: 5906.4,
+    yearEarthDays: 90560, dayEarthHours: 153.3, moons: 5
   }
 ];
 
