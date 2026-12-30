@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the eight planets of our solar system with an interactive field guide.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1020">
+  <title>Eight Worlds · A solar system field guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc45c'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23f4ecdc' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span> Eight Worlds</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#explore">Planets</a></li>
+        <li><a href="#about">About the numbers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="overview" class="hero wrap" aria-labelledby="overview-title">
+      <div>
+        <p class="eyebrow">A beginner’s field guide</p>
+        <h1 id="overview-title">One star.<br><em>Eight worlds.</em></h1>
+        <p class="lede">Our solar system is everything held by the Sun’s gravity: eight planets, plus dwarf planets, moons, asteroids and comets. Travel outward and see how each planet differs.</p>
+        <p class="actions">
+          <a class="button button-primary" href="#mercury">Start at Mercury <span aria-hidden="true">→</span></a>
+          <a class="button" href="#explore">See all planets</a>
+        </p>
+        <ul class="families" aria-label="Planet families">
+          <li><strong>4 terrestrial</strong> Mercury, Venus, Earth and Mars: small, rocky worlds.</li>
+          <li><strong>2 gas giants</strong> Jupiter and Saturn: mostly hydrogen and helium.</li>
+          <li><strong>2 ice giants</strong> Uranus and Neptune: rich in water, ammonia and methane “ices”.</li>
+        </ul>
+      </div>
+
+      <figure class="orrery-figure">
+        <div class="orrery" role="img" aria-label="Diagram of eight planets circling the Sun. Sizes, distances and speeds are not to scale.">
+          <span class="sun"></span>
+          <span class="orbit o1"><i></i></span>
+          <span class="orbit o2"><i></i></span>
+          <span class="orbit o3"><i></i></span>
+          <span class="orbit o4"><i></i></span>
+          <span class="orbit o5"><i></i></span>
+          <span class="orbit o6"><i></i></span>
+          <span class="orbit o7"><i></i></span>
+          <span class="orbit o8"><i></i></span>
+        </div>
+        <figcaption>
+          <span>Illustration · not to scale</span>
+          <button type="button" class="text-button" id="motion-toggle">Pause motion</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="explore" class="section wrap" aria-labelledby="explore-title">
+      <div class="section-head">
+        <h2 id="explore-title">Explore the planets</h2>
+        <p>Choose a world, listed in order from the Sun.</p>
+      </div>
+
+      <noscript><p class="message">JavaScript is needed to load the planet guide.</p></noscript>
+
+      <div id="loading" class="message" role="status" hidden>
+        <span class="loader" aria-hidden="true"></span>
+        <p>Loading the planets…</p>
+      </div>
+
+      <div id="error" class="message message-error" role="alert" hidden>
+        <h3>We couldn’t load the planets</h3>
+        <p id="error-detail"></p>
+        <button type="button" class="button button-primary" id="retry">Try again</button>
+      </div>
+
+      <div id="explorer" hidden>
+        <p id="not-found" class="message message-error" role="alert" hidden></p>
+
+        <nav aria-label="Planets, in order from the Sun">
+          <ol id="selector" class="selector"></ol>
+        </nav>
+
+        <article id="detail" class="detail" aria-labelledby="planet-name">
+          <figure class="portrait">
+            <div id="portrait-stage" class="portrait-stage"></div>
+            <figcaption>Stylised illustration · not to scale</figcaption>
+          </figure>
+
+          <div>
+            <p class="eyebrow"><span id="planet-order"></span> · <span id="planet-type"></span></p>
+            <h3 id="planet-name" tabindex="-1"></h3>
+            <p id="planet-tagline" class="tagline"></p>
+            <p id="planet-description"></p>
+            <div class="fact">
+              <h4>Did you know?</h4>
+              <p id="planet-fact"></p>
+            </div>
+          </div>
+
+          <section class="full" aria-labelledby="numbers-title">
+            <h4 id="numbers-title">By the numbers <small>approximate</small></h4>
+            <dl id="stats" class="stats"></dl>
+          </section>
+
+          <section class="full" aria-labelledby="compare-title">
+            <h4 id="compare-title">How does it compare?</h4>
+            <div id="meters" class="meters"></div>
+          </section>
+
+          <nav class="pager full" aria-label="Previous and next planet">
+            <a id="previous" class="button"></a>
+            <a id="next" class="button"></a>
+          </nav>
+        </article>
+        <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="about" class="section wrap" aria-labelledby="about-title">
+      <h2 id="about-title">About the numbers</h2>
+      <div class="about-grid">
+        <div>
+          <h3>Rounded, not exact</h3>
+          <p>Figures are approximate. Distance is the average distance from the Sun; orbits are not perfect circles.</p>
+        </div>
+        <div>
+          <h3>A spin is not quite a day</h3>
+          <p>Rotation period is one turn measured against distant stars (a sidereal day). The time from one noon to the next (a solar day) can be very different, especially on Mercury and Venus.</p>
+        </div>
+        <div>
+          <h3>Moon counts change</h3>
+          <p>Astronomers keep finding small moons, so the totals shown here may lag behind the latest discoveries.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Eight Worlds · All artwork is drawn in code and is not to scale.</p>
+    <a href="#overview">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
