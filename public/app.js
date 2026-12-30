@@ -23,6 +23,10 @@ function illustration(planet) {
   return node;
 }
 
+function isDwarf(planet) {
+  return planet.type === 'Dwarf planet';
+}
+
 function setAccent(node, accent) {
   if (CSS.supports('color', accent)) node.style.setProperty('--accent', accent);
   else node.style.removeProperty('--accent');
@@ -84,6 +88,10 @@ function buildSelector() {
     thumb.setAttribute('aria-hidden', 'true');
     thumb.append(illustration(planet));
     link.append(thumb, element('span', '', planet.name));
+    if (isDwarf(planet)) {
+      link.classList.add('dwarf');
+      link.append(element('small', '', planet.type));
+    }
     const item = element('li');
     item.append(link);
     return item;
@@ -104,7 +112,7 @@ function meter(planet, key, label) {
   const share = planet[key] / largest[key];
   const percent = share < 0.01 ? 'under 1' : `about ${Math.round(share * 100)}`;
   const text = planet === largest
-    ? `${label}: the greatest of the planets shown.`
+    ? `${label}: the greatest of the worlds shown.`
     : `${label}: ${percent}% of ${largest.name}’s.`;
   const group = element('div');
   const track = element('div', 'track');
@@ -131,7 +139,8 @@ function renderPlanet(planet) {
   art.setAttribute('aria-label', `Stylised illustration of ${planet.name}, not to scale`);
   $('portrait-stage').replaceChildren(art);
 
-  $('planet-order').textContent = `Planet ${planet.order} from the Sun`;
+  $('planet-order').textContent = isDwarf(planet) ? 'Beyond Neptune' : `Planet ${planet.order} from the Sun`;
+  $('history').hidden = planet.id !== 'pluto';
   for (const key of ['name', 'type', 'tagline', 'description', 'fact']) {
     $(`planet-${key}`).textContent = planet[key];
   }
@@ -169,13 +178,18 @@ function route() {
   const match = planets.find((planet) => planet.id === hash);
   $('not-found').hidden = Boolean(match);
   if (!match) {
-    $('not-found').textContent = 'Planet not found. Choose one of the planets below.';
+    $('not-found').textContent = 'World not found. Choose one of the worlds below.';
     renderPlanet(planets.find((planet) => planet.id === currentId) ?? planets[0]);
     return;
   }
   const changed = currentId !== null && currentId !== match.id;
   renderPlanet(match);
-  if (changed) $('announcer').textContent = `Showing ${match.name}, planet ${match.order} of ${planets.length}.`;
+  if (changed) {
+    const position = isDwarf(match)
+      ? 'a dwarf planet'
+      : `planet ${match.order} of ${planets.filter((planet) => !isDwarf(planet)).length}`;
+    $('announcer').textContent = `Showing ${match.name}, ${position}.`;
+  }
 }
 
 window.addEventListener('hashchange', () => {
