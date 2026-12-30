@@ -1,6 +1,6 @@
 # Solar System Explorer
 
-An interactive introduction to the eight planets, with a local Node.js API. No external services or packages are required.
+An interactive introduction to the eight planets and the dwarf planet Pluto, with a local Node.js API. No external services or packages are required.
 
 ## Run locally
 
